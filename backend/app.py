@@ -7,12 +7,15 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 import numpy as np
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from backend.limiter import limiter
 
 from PIL import Image, ImageOps, UnidentifiedImageError
 from torchvision import transforms
 from torchvision.models import vit_b_16
 
-from fastapi import FastAPI, UploadFile, File, HTTPException, Depends
+from fastapi import FastAPI, UploadFile, File, HTTPException, Depends, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.auth import router as auth_router
@@ -61,17 +64,28 @@ transform = transforms.Compose([
 # FASTAPI APPLICATION
 # =========================================================
 
+
 app = FastAPI(
     title="NeuroVision AI",
     description="Multi-Disease Brain MRI Classification and Explainability",
     version="1.0.0"
 )
 
+app.state.limiter = limiter
+
+app.add_exception_handler(
+    RateLimitExceeded,
+    _rate_limit_exceeded_handler
+)
+
 app.include_router(auth_router)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "http://127.0.0.1:5500",
+        "http://localhost:5500"
+    ],
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"]
@@ -132,6 +146,18 @@ brain_model = load_model(
 # =========================================================
 # IMAGE VALIDATION
 # =========================================================
+
+async def read_upload_limited(file: UploadFile):
+    file_bytes = await file.read(MAX_FILE_SIZE + 1)
+
+    if len(file_bytes) > MAX_FILE_SIZE:
+        raise ValueError("Maximum upload size is 15 MB.")
+
+    if not file_bytes:
+        raise ValueError("Uploaded file is empty.")
+
+    return file_bytes
+
 
 def validate_image(file_bytes):
 
@@ -436,15 +462,16 @@ def health():
 # =========================================================
 
 @app.post("/predict/alzheimer")
+@limiter.limit("5/minute")
 async def predict_alzheimer(
+    request: Request,
     file: UploadFile = File(...),
     current_user=Depends(get_current_user)
 ):
 
     try:
 
-        image_bytes = await file.read()
-
+        image_bytes = await read_upload_limited(file)
         image = validate_image(image_bytes)
 
         return run_prediction(
@@ -466,15 +493,16 @@ async def predict_alzheimer(
 # =========================================================
 
 @app.post("/predict/brain-tumor")
+@limiter.limit("5/minute")
 async def predict_brain_tumor(
+    request: Request,
     file: UploadFile = File(...),
     current_user=Depends(get_current_user)
 ):
 
     try:
 
-        image_bytes = await file.read()
-
+        image_bytes = await read_upload_limited(file)
         image = validate_image(image_bytes)
 
         return run_prediction(

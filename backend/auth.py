@@ -3,6 +3,8 @@ from dotenv import load_dotenv
 import sqlite3
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from fastapi import Request
+from backend.limiter import limiter
 
 from fastapi import APIRouter, HTTPException, Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
@@ -147,7 +149,8 @@ def get_current_user(
 # =========================================
 
 @router.post("/register")
-def register_user(data: RegisterRequest):
+@limiter.limit("3/hour")
+def register_user(request: Request, data: RegisterRequest):
 
     name = data.name.strip()
     email = data.email.lower().strip()
@@ -207,7 +210,8 @@ def register_user(data: RegisterRequest):
 # =========================================
 
 @router.post("/login")
-def login_user(data: LoginRequest):
+@limiter.limit("5/minute")
+def login_user(request: Request, data: LoginRequest):
 
     email = data.email.lower().strip()
 
