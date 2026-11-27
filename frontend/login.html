@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroVision AI | Authentication</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="auth-container">
+
+        <!-- LEFT PANEL -->
+        <section class="auth-visual">
+            <div class="visual-content">
+
+                <div class="logo">
+                    <div class="logo-icon">🧠</div>
+                    <div>
+                        <h2>NeuroVision AI</h2>
+                        <span>Intelligent MRI Research</span>
+                    </div>
+                </div>
+
+                <div class="visual-main">
+                    <span class="eyebrow">AI-POWERED RESEARCH PLATFORM</span>
+
+                    <h1>
+                        Explore brain imaging
+                        <span>with AI.</span>
+                    </h1>
+
+                    <p>
+                        A research prototype for brain MRI image
+                        classification and model explainability.
+                    </p>
+
+                    <div class="feature-list">
+                        <div class="feature">
+                            <span class="feature-icon">◈</span>
+                            <div>
+                                <h3>Dual AI Models</h3>
+                                <p>Alzheimer's and brain tumor classification</p>
+                            </div>
+                        </div>
+
+                        <div class="feature">
+                            <span class="feature-icon">◎</span>
+                            <div>
+                                <h3>Visual Explanations</h3>
+                                <p>Gradient-based image attribution</p>
+                            </div>
+                        </div>
+
+                        <div class="feature">
+                            <span class="feature-icon">✦</span>
+                            <div>
+                                <h3>Research Analytics</h3>
+                                <p>Prediction scores and model outputs</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="visual-footer">
+                    <span>NeuroVision AI</span>
+                    <span>Research Prototype</span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- RIGHT PANEL -->
+        <section class="auth-form-panel">
+
+            <div class="form-wrapper">
+
+                <div class="mobile-logo">
+                    <div class="logo-icon">🧠</div>
+                    <h2>NeuroVision AI</h2>
+                </div>
+
+                <div class="auth-heading">
+                    <h1 id="formTitle">Welcome back</h1>
+                    <p id="formSubtitle">
+                        Sign in to access your research dashboard.
+                    </p>
+                </div>
+
+                <!-- FORM MESSAGE -->
+                <div id="message" class="message"></div>
+
+                <!-- LOGIN FORM -->
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="loginEmail">Email address</label>
+
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            placeholder="name@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+
+                        <div class="password-field">
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="loginPassword"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-button">
+                        Sign In
+                    </button>
+
+                    <p class="switch-text">
+                        Don't have an account?
+                        <button type="button" id="showRegister">
+                            Create account
+                        </button>
+                    </p>
+
+                </form>
+
+
+                <!-- REGISTRATION FORM -->
+                <form id="registerForm" style="display:none;">
+
+                    <div class="form-group">
+                        <label for="registerName">Full name</label>
+
+                        <input
+                            type="text"
+                            id="registerName"
+                            placeholder="Your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerEmail">Email address</label>
+
+                        <input
+                            type="email"
+                            id="registerEmail"
+                            placeholder="name@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+
+                        <div class="password-field">
+                            <input
+                                type="password"
+                                id="registerPassword"
+                                placeholder="Minimum 8 characters"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="registerPassword"
+                            >
+                                Show
+                            </button>
+                        </div>
+
+                        <small class="password-hint">
+                            Password must contain at least 8 characters.
+                        </small>
+                    </div>
+
+                    <button type="submit" class="submit-button">
+                        Create Account
+                    </button>
+
+                    <p class="switch-text">
+                        Already have an account?
+                        <button type="button" id="showLogin">
+                            Sign in
+                        </button>
+                    </p>
+
+                </form>
+
+
+                <div class="security-note">
+                    <span>🔒</span>
+                    <p>
+                        Your account credentials are protected
+                        using password hashing.
+                    </p>
+                </div>
+
+                <div class="medical-notice">
+                    <p>
+                        NeuroVision AI is an experimental research
+                        prototype and is not intended for clinical
+                        diagnosis or medical decision-making.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+folder_label,predicted_class,confidence,image_path
+glioma,glioma,0.9999951124191284,/kaggle/input/datasets/mvbvijay/real-dataset/Epic and CSCR hospital Dataset/Epic and CSCR hospital Dataset/Test/glioma/1049.jpg
+meningioma,meningioma,0.9983500242233276,/kaggle/input/datasets/mvbvijay/real-dataset/Epic and CSCR hospital Dataset/Epic and CSCR hospital Dataset/Test/meningioma/1263.jpg
+notumor,notumor,0.9998961687088013,/kaggle/input/datasets/mvbvijay/real-dataset/Epic and CSCR hospital Dataset/Epic and CSCR hospital Dataset/Test/notumor/1107.jpg
+pituitary,pituitary,0.999440610408783,/kaggle/input/datasets/mvbvijay/real-dataset/Epic and CSCR hospital Dataset/Epic and CSCR hospital Dataset/Test/pituitary/1201.jpg

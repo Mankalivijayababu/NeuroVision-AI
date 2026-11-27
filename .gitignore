@@ -1,0 +1,38 @@
+# Environment secrets
+.env
+backend/.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Database
+backend/users.db
+*.sqlite3
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+temp/
+tmp/
+
+# Uploaded images (if stored locally)
+uploads/
+# Large trained model weights
+models/*.pth
+models/*.pt

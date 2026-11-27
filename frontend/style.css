@@ -1,0 +1,1661 @@
+
+/* ================================
+   NEUROVISION AI - MAIN STYLES
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0b1120;
+    --sidebar: #101a2c;
+    --card: #162237;
+    --card-light: #1b2a42;
+    --border: #293a54;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #60a5fa;
+    --primary-dark: #2563eb;
+    --green: #34d399;
+    --cyan: #22d3ee;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 260px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 45px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+}
+
+.brand h2 {
+    font-size: 19px;
+    letter-spacing: 0.4px;
+}
+
+.brand span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: var(--muted);
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #1e3a5f;
+    color: #ffffff;
+}
+
+.sidebar nav a.active {
+    border-left: 3px solid var(--primary);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 15px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--green);
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    padding: 35px;
+    max-width: 1600px;
+    overflow: hidden;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.engine-status {
+    background: #12352d;
+    color: var(--green);
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    border: 1px solid #245c49;
+}
+
+/* WELCOME CARD */
+
+.welcome-card {
+    background: linear-gradient(120deg, #163563, #132640, #102438);
+    padding: 32px;
+    border-radius: 18px;
+    border: 1px solid #31547d;
+    margin-bottom: 30px;
+}
+
+.welcome-card h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.welcome-card p {
+    color: #cbd5e1;
+    max-width: 650px;
+    line-height: 1.7;
+}
+
+/* MODEL CARDS */
+
+.model-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.model-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px;
+    border-radius: 18px;
+    transition: 0.3s ease;
+}
+
+.model-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.12);
+}
+
+.model-icon {
+    width: 55px;
+    height: 55px;
+    background: #1e3a5f;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.model-card h3 {
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.model-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.model-card button {
+    background: var(--primary-dark);
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.model-card button:hover {
+    background: #3b82f6;
+}
+
+/* ANALYSIS SECTION */
+
+.analysis-section {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    margin-bottom: 30px;
+}
+
+.analysis-section h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.analysis-section > p,
+.section-heading p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+/* UPLOAD BOX */
+
+.upload-box {
+    position: relative;
+    border: 2px dashed #45617f;
+    border-radius: 16px;
+    min-height: 260px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    background: #111c2e;
+    transition: 0.3s;
+}
+
+.upload-box:hover {
+    border-color: var(--primary);
+    background: #14243a;
+}
+
+#imageInput {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.upload-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+#uploadContent h3 {
+    margin-bottom: 10px;
+}
+
+#uploadContent p {
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+#uploadContent span {
+    color: var(--primary);
+    font-size: 13px;
+}
+
+/* ================================
+   MRI SCANNING INTERFACE
+================================ */
+
+/* Main scanning wrapper */
+
+.mri-scan-container {
+    display: none;
+    width: 100%;
+    padding: 20px;
+    position: relative;
+}
+
+/* Status */
+
+.scan-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #93c5fd;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.scan-status-dot {
+    width: 9px;
+    height: 9px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--green);
+}
+
+/* Image frame */
+
+.mri-scan-frame {
+    position: relative;
+    width: 100%;
+    min-height: 280px;
+    height: 360px;
+    max-height: 500px;
+    overflow: hidden;
+    background: #020617;
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* MRI IMAGE */
+
+.mri-preview-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    padding: 0;
+    position: relative;
+    z-index: 1;
+    background: #020617;
+}
+
+/* SCAN OVERLAY */
+
+.scan-overlay {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Grid */
+
+.scan-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(
+            rgba(34, 211, 238, 0.04) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(34, 211, 238, 0.04) 1px,
+            transparent 1px
+        );
+    background-size: 30px 30px;
+    opacity: 0.5;
+}
+
+/* Moving scan line */
+
+.scan-line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #22d3ee,
+        #60a5fa,
+        #22d3ee,
+        transparent
+    );
+    box-shadow:
+        0 0 12px #22d3ee,
+        0 0 30px rgba(34, 211, 238, 0.6);
+    opacity: 0;
+}
+
+/* Scan line light field */
+
+.scan-line::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 75px;
+    transform: translateY(-75px);
+    background: linear-gradient(
+        to bottom,
+        rgba(34, 211, 238, 0),
+        rgba(34, 211, 238, 0.10),
+        rgba(96, 165, 250, 0.06),
+        transparent
+    );
+}
+
+/* SCAN CORNERS */
+
+.scan-corner {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    border-color: #22d3ee;
+    border-style: solid;
+    opacity: 0.9;
+    filter: drop-shadow(0 0 5px #22d3ee);
+}
+
+.top-left {
+    top: 15px;
+    left: 15px;
+    border-width: 2px 0 0 2px;
+}
+
+.top-right {
+    top: 15px;
+    right: 15px;
+    border-width: 2px 2px 0 0;
+}
+
+.bottom-left {
+    bottom: 15px;
+    left: 15px;
+    border-width: 0 0 2px 2px;
+}
+
+.bottom-right {
+    bottom: 15px;
+    right: 15px;
+    border-width: 0 2px 2px 0;
+}
+
+/* SCAN CENTER MARKER */
+
+.scan-center-marker {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 10px 18px;
+    border: 1px solid rgba(34, 211, 238, 0.55);
+    border-radius: 8px;
+    background: rgba(8, 15, 30, 0.75);
+    color: #67e8f9;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    box-shadow: 0 0 25px rgba(34, 211, 238, 0.12);
+    opacity: 0;
+}
+
+/* SCANNING ANIMATION */
+
+.mri-scan-container.scanning .scan-line {
+    opacity: 1;
+    animation: scanMovement 2.5s linear infinite;
+}
+
+.mri-scan-container.scanning .scan-center-marker {
+    opacity: 1;
+    animation: markerPulse 1.5s ease-in-out infinite;
+}
+
+.mri-scan-container.scanning .scan-corner {
+    animation: cornerPulse 1.5s ease-in-out infinite;
+}
+
+.mri-scan-container.scanning .scan-grid {
+    animation: gridPulse 2s ease-in-out infinite;
+}
+
+.mri-scan-container.scanning .mri-scan-frame {
+    border-color: #22d3ee;
+    box-shadow:
+        0 0 15px rgba(34, 211, 238, 0.15),
+        inset 0 0 20px rgba(34, 211, 238, 0.05);
+}
+
+@keyframes scanMovement {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(360px);
+    }
+}
+
+@keyframes markerPulse {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(34, 211, 238, 0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 30px rgba(34, 211, 238, 0.35);
+    }
+}
+
+@keyframes cornerPulse {
+    0%, 100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes gridPulse {
+    0%, 100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* PROGRESS BAR */
+
+.scan-progress-container {
+    display: none;
+    margin-top: 20px;
+}
+
+.scan-progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: #93c5fd;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.scan-progress-track {
+    width: 100%;
+    height: 8px;
+    background: #26364c;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.scan-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #22d3ee);
+    border-radius: 20px;
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
+    transition: width 0.2s linear;
+}
+
+/* IMAGE READY */
+
+.scan-completion {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 12px;
+    border: 1px solid rgba(52, 211, 153, 0.2);
+    border-radius: 10px;
+    background: rgba(16, 185, 129, 0.08);
+    color: #6ee7b7;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.scan-check {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+    background: rgba(52, 211, 153, 0.15);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    border-radius: 50%;
+}
+
+/* ================================
+   ANALYSIS BUTTON
+================================ */
+
+#predictButton {
+    margin-top: 25px;
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #2563eb, #0891b2);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#predictButton:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.25);
+}
+
+#predictButton:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.loading {
+    display: none;
+    text-align: center;
+    padding: 25px;
+    color: var(--primary);
+}
+
+/* RESULTS */
+
+.results-section {
+    display: none;
+    margin-bottom: 30px;
+}
+
+.results-section h2 {
+    font-size: 24px;
+    margin-bottom: 22px;
+}
+
+.result-card,
+.probability-card,
+.explanation-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 22px;
+}
+
+.result-card h3,
+.probability-card h3,
+.explanation-card h3 {
+    margin-bottom: 20px;
+}
+
+.prediction {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 18px;
+    text-transform: capitalize;
+}
+
+.result-card p {
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.result-card span {
+    color: var(--text);
+}
+
+/* PROBABILITY BARS */
+
+.probability-row {
+    margin-bottom: 20px;
+}
+
+.probability-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    font-size: 14px;
+    text-transform: capitalize;
+}
+
+.probability-track {
+    height: 12px;
+    background: #26364c;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.probability-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #06b6d4);
+    border-radius: 20px;
+    transition: width 0.8s ease;
+}
+
+/* EXPLANATION */
+
+.explanation-card p {
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+#heatmapImage {
+    width: 100%;
+    max-width: 700px;
+    display: block;
+    margin: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px 10px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+
+    .model-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar nav a {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 15px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .topbar h1 {
+        font-size: 23px;
+    }
+
+    .welcome-card {
+        padding: 22px;
+    }
+
+    .analysis-section,
+    .result-card,
+    .probability-card,
+    .explanation-card {
+        padding: 20px;
+    }
+
+    .mri-scan-container {
+        padding: 10px;
+    }
+
+    .mri-scan-frame {
+        height: 280px;
+        min-height: 220px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mri-scan-container.scanning .scan-line,
+    .mri-scan-container.scanning .scan-center-marker,
+    .mri-scan-container.scanning .scan-corner,
+    .mri-scan-container.scanning .scan-grid {
+        animation-duration: 0.01ms;
+    }
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar-nav .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--muted);
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+.sidebar-nav .nav-link:hover {
+    background: #1e3a5f;
+    color: white;
+}
+
+.sidebar-nav .nav-link.active {
+    background: #1e3a5f;
+    color: white;
+    border-left: 3px solid var(--primary);
+}
+
+.nav-icon {
+    width: 24px;
+    text-align: center;
+    font-size: 17px;
+}
+
+/* =========================================
+   PAGE NAVIGATION
+========================================= */
+
+.page-section {
+    display: none;
+}
+
+.page-section.active-section {
+    display: block;
+}
+
+/* =========================================
+   DASHBOARD INFORMATION
+========================================= */
+
+.dashboard-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.dashboard-info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 18px;
+    transition: 0.25s ease;
+}
+
+.dashboard-info-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+}
+
+.dashboard-info-card h3 {
+    margin-bottom: 12px;
+}
+
+.dashboard-info-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.info-icon {
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+/* =========================================
+   EXPLAINABILITY
+========================================= */
+
+.explainability-summary {
+    margin-top: 20px;
+    padding: 24px;
+    background: #111c2e;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.explainability-summary h3 {
+    margin-bottom: 20px;
+}
+
+.explainability-summary p {
+    margin: 12px 0;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* =========================================
+   REPORTS
+========================================= */
+
+.report-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.report-icon {
+    width: 55px;
+    height: 55px;
+    background: #1e3a5f;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.report-card h3 {
+    margin-bottom: 15px;
+}
+
+.report-card > p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.report-summary {
+    margin-top: 25px;
+}
+
+.report-details {
+    padding: 24px;
+    background: #111c2e;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.report-details h3 {
+    margin-bottom: 20px;
+}
+
+.report-details p {
+    margin: 12px 0;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.report-disclaimer {
+    margin-top: 25px !important;
+    padding: 15px;
+    border-left: 3px solid #f59e0b;
+    background: rgba(245, 158, 11, 0.08);
+}
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background: #111c2e;
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    margin-top: 20px;
+}
+
+.empty-state-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.empty-state h3 {
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .dashboard-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-nav .nav-link {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+}
+
+/* =========================================================
+   NEUROVISION AI - PROFESSIONAL REPORT STYLING
+========================================================= */
+
+#reportContent {
+    width: 100%;
+    max-width: 1200px;
+    margin: 24px auto;
+    box-sizing: border-box;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+    color: #e6edf7;
+}
+
+#reportContent * {
+    box-sizing: border-box;
+}
+
+.disease-report {
+    width: 100%;
+    padding: 32px;
+    background: linear-gradient(145deg, #17243a, #101b2e);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.20);
+    overflow-wrap: break-word;
+}
+
+.disease-report-header {
+    padding: 0 0 24px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.report-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(14, 165, 233, 0.12);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.disease-report-header h2 {
+    margin: 0 0 10px;
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.3;
+    font-weight: 750;
+    color: #f8fafc;
+    letter-spacing: -0.5px;
+}
+
+.disease-report-header p {
+    margin: 0;
+    font-size: 15px;
+    color: #94a3b8;
+}
+
+.report-summary {
+    padding: 24px;
+    margin-bottom: 28px;
+    border-radius: 16px;
+    background: rgba(30, 41, 59, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.report-summary h3,
+.report-probabilities h3,
+.report-heatmap h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin: 0 0 20px;
+}
+
+.report-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.report-metric {
+    min-width: 0;
+    padding: 18px;
+    background: #1c2b43;
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.report-metric:hover {
+    transform: translateY(-2px);
+    border-color: rgba(56, 189, 248, 0.35);
+}
+
+.report-metric span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.report-metric strong {
+    font-size: 17px;
+    line-height: 1.5;
+    font-weight: 750;
+    color: #f8fafc;
+    overflow-wrap: anywhere;
+}
+
+.report-probabilities {
+    padding: 24px;
+    margin-bottom: 28px;
+    border-radius: 16px;
+    background: rgba(30, 41, 59, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.report-probability-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#reportContent .probability-row {
+    width: 100%;
+}
+
+#reportContent .probability-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+#reportContent .probability-track {
+    width: 100%;
+    height: 10px;
+    background: #334155;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+#reportContent .probability-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #3b82f6, #06b6d4);
+    transition: width 0.5s ease;
+}
+
+.educational-report-section {
+    padding: 26px;
+    margin-bottom: 22px;
+    background: rgba(30, 41, 59, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 16px;
+    transition: border-color 0.2s ease;
+}
+
+.educational-report-section:hover {
+    border-color: rgba(56, 189, 248, 0.28);
+}
+
+.educational-report-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 750;
+    line-height: 1.4;
+    color: #f8fafc;
+    margin: 0 0 16px;
+}
+
+.educational-report-section h3::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    min-width: 4px;
+    height: 22px;
+    background: linear-gradient(180deg, #38bdf8, #6366f1);
+    border-radius: 4px;
+}
+
+.educational-report-section p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.85;
+    color: #cbd5e1;
+    text-align: left;
+}
+
+.report-heatmap {
+    padding: 26px;
+    margin-bottom: 26px;
+    background: rgba(30, 41, 59, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 16px;
+}
+
+.report-heatmap img {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 14px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.report-heatmap p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.report-disclaimer {
+    padding: 24px;
+    margin-top: 30px;
+    background: rgba(245, 158, 11, 0.07);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-left: 4px solid #f59e0b;
+    border-radius: 14px;
+}
+
+.report-disclaimer h3 {
+    color: #fbbf24;
+    font-size: 17px;
+    font-weight: 750;
+    margin: 0 0 12px;
+}
+
+.report-disclaimer p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.85;
+    color: #cbd5e1;
+}
+
+
+/* =========================================================
+   REPORT RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 768px) {
+
+    #reportContent {
+        margin: 15px auto;
+    }
+
+    .disease-report {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .report-summary,
+    .report-probabilities,
+    .educational-report-section,
+    .report-heatmap,
+    .report-disclaimer {
+        padding: 18px;
+    }
+
+    .report-metric-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .disease-report-header h2 {
+        font-size: 24px;
+    }
+
+    .educational-report-section h3 {
+        font-size: 17px;
+    }
+
+    .educational-report-section p {
+        font-size: 14px;
+    }
+
+}
+
+/* ==========================================
+   RESTORED MRI SCANNING INTERFACE
+========================================== */
+
+#uploadContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 240px;
+    cursor: pointer;
+    color: #cbd5e1;
+    text-align: center;
+}
+
+#uploadContent h3 {
+    margin: 0;
+    font-size: 20px;
+    color: #f8fafc;
+}
+
+#uploadContent p {
+    margin: 0;
+    color: #94a3b8;
+}
+
+#uploadContent span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.upload-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+#mriScanContainer {
+    display: none;
+    width: 100%;
+    padding: 20px;
+}
+
+#mriScanContainer.active {
+    display: block;
+}
+
+#mriScanFrame {
+    position: relative;
+    width: 100%;
+    max-width: 750px;
+    height: 450px;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #050b16;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#mriScanFrame img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+#mriScanFrame .mri-preview-image {
+    z-index: 1;
+    position: relative;
+}
+
+#scanOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#scanOverlay.scanning {
+    display: block;
+}
+
+.scan-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.25;
+    background-image:
+        linear-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+.scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #38bdf8,
+        #ffffff,
+        #38bdf8,
+        transparent
+    );
+    box-shadow:
+        0 0 12px #38bdf8,
+        0 0 25px rgba(56, 189, 248, 0.8);
+    opacity: 0;
+}
+
+#scanOverlay.scanning .scan-line {
+    opacity: 1;
+    animation: neuroScanLine 2.4s linear infinite;
+}
+
+@keyframes neuroScanLine {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(450px);
+    }
+}
+
+.scan-corner {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-color: #38bdf8;
+    border-style: solid;
+    opacity: 0.8;
+}
+
+.scan-corner.top-left {
+    top: 15px;
+    left: 15px;
+    border-width: 3px 0 0 3px;
+}
+
+.scan-corner.top-right {
+    top: 15px;
+    right: 15px;
+    border-width: 3px 3px 0 0;
+}
+
+.scan-corner.bottom-left {
+    bottom: 15px;
+    left: 15px;
+    border-width: 0 0 3px 3px;
+}
+
+.scan-corner.bottom-right {
+    bottom: 15px;
+    right: 15px;
+    border-width: 0 3px 3px 0;
+}
+
+.scan-center-marker {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #38bdf8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    padding: 8px 14px;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 6px;
+    background: rgba(5, 11, 22, 0.5);
+}
+
+.scan-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.scan-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+}
+
+.scan-status.processing .scan-status-dot {
+    background: #38bdf8;
+    animation: scanPulse 1s infinite;
+}
+
+@keyframes scanPulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6);
+    }
+
+    50% {
+        opacity: 0.5;
+        box-shadow: 0 0 0 8px rgba(56, 189, 248, 0);
+    }
+}
+
+#scanProgressContainer {
+    width: 100%;
+    max-width: 750px;
+    margin: 20px auto;
+}
+
+.scan-progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.scan-progress-track {
+    width: 100%;
+    height: 8px;
+    background: #26364e;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+#scanProgressBar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563eb, #06b6d4);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+
+#scanCompletion {
+    display: none;
+    text-align: center;
+    color: #22c55e;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+.scan-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: rgba(34, 197, 94, 0.12);
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+#uploadBox {
+    min-height: 280px;
+}
+
+#imageInput {
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    #mriScanFrame {
+        height: 300px;
+    }
+
+    #mriScanContainer {
+        padding: 10px;
+    }
+
+    #uploadContent {
+        min-height: 200px;
+    }
+}

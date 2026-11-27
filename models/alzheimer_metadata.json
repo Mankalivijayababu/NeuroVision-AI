@@ -1,0 +1,20 @@
+{
+    "project": "Multi-Disease Brain MRI Classification",
+    "pipeline": "Alzheimer's Disease Classification",
+    "architecture": "Vision Transformer ViT-B/16",
+    "classes": [
+        "AD",
+        "CN",
+        "MCI"
+    ],
+    "class_mapping": {
+        "Non_Demented": "CN",
+        "Very_Mild_Demented": "MCI",
+        "Mild_Demented": "AD",
+        "Moderate_Demented": "AD"
+    },
+    "test_accuracy": 88.23,
+    "test_macro_f1": 87.79,
+    "test_images": 960,
+    "evaluation": "Image-level split; patient independence unverified"
+}
