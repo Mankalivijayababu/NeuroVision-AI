@@ -1,0 +1,12 @@
+fastapi==0.162.5
+uvicorn==0.54.0
+torch==2.14.1
+torchvision==0.29.2
+numpy==2.2.6
+Pillow==12.3.0
+slowapi==0.1.10
+python-dotenv==1.2.4
+pwdlib==0.3.1
+python-jose==3.5.0
+email-validator==2.4.0
+python-multipart
