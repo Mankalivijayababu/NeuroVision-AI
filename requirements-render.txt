@@ -7,3 +7,4 @@ python-jose==3.5.0
 email-validator==2.4.0
 python-multipart
 argon2-cffi
+gradio_client
