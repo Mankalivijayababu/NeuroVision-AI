@@ -112,7 +112,7 @@ def read_image_output(output):
 
 
 def run_hf_prediction(image_path, disease_type):
-    client = Client(HF_SPACE)
+   client = Client(HF_SPACE, hf_token=os.getenv("HF_TOKEN"))
 
     result = client.predict(
         image=handle_file(image_path),
