@@ -3,7 +3,7 @@
    MRI Classification + Explainability + Educational Reports
 ========================================================= */
 
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "https://neurovision-ai-backend-bwz8.onrender.com";
 
 let selectedModel = null;
 let selectedImage = null;

@@ -1,5 +1,5 @@
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = "https://neurovision-ai-backend-bwz8.onrender.com";
 
 // DOM elements
 const loginForm = document.getElementById("loginForm");
@@ -229,3 +229,4 @@ loginForm?.addEventListener("submit", async (event) => {
         submitButton.textContent = "Sign In";
     }
 });
+

@@ -3,7 +3,7 @@
    NEUROVISION AI - AUTHENTICATION GUARD
 ========================================== */
 
-const AUTH_API = "http://127.0.0.1:8000";
+const AUTH_API = "https://neurovision-ai-backend-bwz8.onrender.com";
 
 // Hide the entire page until authentication is verified
 document.documentElement.style.visibility = "hidden";
@@ -50,3 +50,4 @@ if (!authToken) {
     });
 
 }
+
